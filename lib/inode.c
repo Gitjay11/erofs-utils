@@ -2046,13 +2046,7 @@ static int erofs_mkfs_handle_inode(const struct erofs_mkfs_btctx *ctx,
 	const char *relpath = erofs_fspath(inode->i_srcpath);
 	struct erofs_importer *im = ctx->im;
 	const struct erofs_importer_params *params = im->params;
-	char *trimmed;
 	int ret;
-
-	trimmed = erofs_trim_for_progressinfo(*relpath ? relpath : "/",
-					      sizeof("Processing  ...") - 1);
-	erofs_update_progressinfo("Processing %s ...", trimmed);
-	free(trimmed);
 
 	if (erofs_should_use_inode_extended(im, inode, inode->i_srcpath)) {
 		if (params->force_inodeversion == EROFS_FORCE_INODE_COMPACT) {
